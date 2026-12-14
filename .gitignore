@@ -3,3 +3,6 @@
 .pytest_cache/
 __pycache__/
 local_documentation/
+slowquant/aim/direct/build/
+slowquant/aim/direct/*.so
+slowquant/aim/direct/*.o
