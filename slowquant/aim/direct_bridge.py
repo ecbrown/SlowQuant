@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Eric Brown
 from __future__ import annotations
 
 import ctypes

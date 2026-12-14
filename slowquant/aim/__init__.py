@@ -1,3 +1,4 @@
+# Copyright (C) 2026 Eric Brown
 """AIM-WFX-3.0 and canonical AIM HDF5 export utilities for SlowQuant."""
 
 from slowquant.aim.direct_bridge import (

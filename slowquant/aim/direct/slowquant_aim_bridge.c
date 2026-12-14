@@ -1,3 +1,4 @@
+/* Copyright (C) 2026 Eric Brown */
 /*
  * slowquant_aim_bridge.c — Optional Direct libaim 0.0.1 ISO C17 Bridge (AIM_DIRECT=OFF by default)
  *
