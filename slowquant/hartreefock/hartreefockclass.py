@@ -2,6 +2,7 @@ import numpy as np
 
 import slowquant.hartreefock.hartreefock_in_memory as hf_in_mem
 import slowquant.hartreefock.unrestricted_hartreefock_in_memory as uhf_in_mem
+from slowquant.aim.wfx_exporter import maybe_export_aim_from_env
 from slowquant.logger import _Logger
 from slowquant.molecularintegrals.integralfunctions import (
     one_electron_integral_transform,
@@ -63,6 +64,8 @@ class _HartreeFock:
         self.mo_coeff = C
         self.rdm1 = D
         self.fock_matrix = F
+        self._last_scf_kind = "rhf"
+        maybe_export_aim_from_env(self)
 
     def run_unrestricted_hartree_fock(self) -> None:
         """Run restricted Hartree-Fock calculation."""
@@ -87,6 +90,8 @@ class _HartreeFock:
         self.rdm1_beta = D_beta
         self.fock_matrix_alpha = F_alpha
         self.fock_matrix_beta = F_beta
+        self._last_scf_kind = "uhf"
+        maybe_export_aim_from_env(self)
 
     @property
     def rdm1_charge(self) -> np.ndarray:

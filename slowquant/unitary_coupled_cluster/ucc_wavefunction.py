@@ -9,6 +9,7 @@ import pyscf
 import scipy
 import scipy.sparse as ss
 
+from slowquant.aim.wfx_exporter import maybe_export_aim_from_env
 from slowquant.molecularintegrals.integralfunctions import (
     one_electron_integral_transform,
     two_electron_integral_transform,
@@ -853,6 +854,7 @@ class WaveFunctionUCC:
                 break
             e_old = e_new
         self._energy_elec = e_new
+        maybe_export_aim_from_env(self)
 
     def run_wf_optimization_1step(
         self,
@@ -962,6 +964,7 @@ class WaveFunctionUCC:
         else:
             self.thetas = res.x.tolist()
         self._energy_elec = res.fun
+        maybe_export_aim_from_env(self)
 
     def _calc_energy_optimization(
         self,

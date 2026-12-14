@@ -10,6 +10,7 @@ import numpy as np
 import pyscf
 import scipy
 
+from slowquant.aim.wfx_exporter import maybe_export_aim_from_env
 from slowquant.molecularintegrals.integralfunctions import (
     one_electron_integral_transform,
     two_electron_integral_transform,
@@ -653,4 +654,5 @@ class WaveFunctionSAGASSCF:
                 break
             e_old = e_new
 
+        maybe_export_aim_from_env(self)
         return self.sa_energy

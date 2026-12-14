@@ -9,6 +9,7 @@ import numpy as np
 import pyscf
 import scipy
 
+from slowquant.aim.wfx_exporter import maybe_export_aim_from_env
 from slowquant.molecularintegrals.integralfunctions import (
     one_electron_integral_transform,
     two_electron_integral_transform,
@@ -636,6 +637,7 @@ class WaveFunctionSAUPS:
         # Subspace diagonalization
         self._do_state_ci()
         self._sa_energy = res.fun
+        maybe_export_aim_from_env(self)
 
     def run_wf_optimization_1step(
         self,
@@ -737,6 +739,7 @@ class WaveFunctionSAUPS:
         # Subspace diagonalization
         self._do_state_ci()
         self._sa_energy = res.fun
+        maybe_export_aim_from_env(self)
 
     def _do_state_ci(self) -> None:
         r"""Do subspace diagonalisation.
